@@ -21,6 +21,7 @@ import {
   SAMPLE_OFFICIAL_C2PA_URL,
 } from './lib/c2paScanner';
 import { C2PA_SEO_PAGES, getCurrentC2paSeoPage } from './lib/seoPages';
+import { trackEvent } from './lib/analytics';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -39,6 +40,7 @@ export default function App() {
 
   // Auto-inspect ?url=<encoded_image_url> when launched from Chrome/Edge right-click extension or shared link
   useEffect(() => {
+    trackEvent('pageview');
     const params = new URLSearchParams(window.location.search);
     const paramUrl = params.get('url')?.trim();
     if (paramUrl && /^https?:\/\//i.test(paramUrl)) {
@@ -63,6 +65,7 @@ export default function App() {
     setUrlError(null);
     try {
       const inspected = await Promise.all(files.map(inspectMediaFile));
+      trackEvent('scan_local_files');
       setResults((prev) => [...inspected, ...prev]);
       setSelected(inspected[0]);
     } finally {
@@ -83,6 +86,7 @@ export default function App() {
     setUrlError(null);
     try {
       const inspected = await Promise.all(urls.map(inspectRemoteUrl));
+      trackEvent('scan_remote_urls');
       setResults((prev) => [...inspected, ...prev]);
       setSelected(inspected[0]);
       setUrlInput('');
@@ -126,6 +130,7 @@ export default function App() {
     a.href = url;
     a.download = `c2pa-batch-report-${Date.now()}.csv`;
     a.click();
+    trackEvent('export_csv');
     URL.revokeObjectURL(url);
   };
 

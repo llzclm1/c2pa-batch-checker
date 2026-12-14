@@ -12,6 +12,19 @@ A zero-upload browser batch inspector for **C2PA Content Credentials (JUMBF / RF
 - **Remote URL Batch Scanning & `?url=` Deep Linking** — Inspect hosted CDN or social media URLs (`https://c2pacheck.pages.dev/?url=<image_url>`).
 - **1-Click CSV, JSON & Markdown Audit Reports** — Export timestamped compliance logs for newsrooms, moderators, and legal review.
 
+## GitHub Action (Marketplace)
+
+Scan image assets in CI for C2PA / JUMBF provenance markers:
+
+```yaml
+- name: Check C2PA Content Credentials
+  uses: llzclm1/c2pa-batch-checker@v1.1.0
+  with:
+    directory: public/images
+```
+
+Then inspect full X.509 signer chains and assertions locally at **[c2pacheck.pages.dev](https://c2pacheck.pages.dev/)**.
+
 ## Local Development
 
 ```bash

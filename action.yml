@@ -1,0 +1,41 @@
+name: "C2PA Batch Provenance Summary"
+description: "Scan image assets in CI for C2PA Content Credentials markers and output a provenance summary with a link to C2PA Batch Checker."
+author: "llzclm1"
+branding:
+  icon: "shield"
+  color: "teal"
+inputs:
+  directory:
+    description: "Directory of images to scan for JUMBF/C2PA markers"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Scan images for C2PA markers
+      shell: bash
+      run: |
+        node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const root = process.env.INPUT_DIR || ".";
+          const exts = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+          let total = 0, withC2pa = 0;
+          function walk(dir) {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (ent.name === "node_modules" || ent.name === ".git") continue;
+              const p = path.join(dir, ent.name);
+              if (ent.isDirectory()) walk(p);
+              else if (exts.has(path.extname(ent.name).toLowerCase())) {
+                total++;
+                const buf = fs.readFileSync(p);
+                if (buf.includes("jumb") || buf.includes("c2pa")) withC2pa++;
+              }
+            }
+          }
+          if (fs.existsSync(root)) walk(root);
+          console.log(`Scanned ${total} image(s); ${withC2pa} contain C2PA/JUMBF markers.`);
+          console.log("Inspect full manifest & X.509 signer chain locally at: https://c2pacheck.pages.dev/");
+        '
+      env:
+        INPUT_DIR: ${{ inputs.directory }}

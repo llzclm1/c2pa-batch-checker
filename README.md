@@ -19,6 +19,11 @@ npm install
 npm run dev
 ```
 
+## Guides & Extensions
+
+- [How to Batch Check Images for C2PA Content Credentials & ChatGPT/Firefly AI Metadata in the Browser](https://dev.to/_2e12bb8d2f49bd2dae31f/how-to-batch-check-images-for-c2pa-content-credentials-chatgptfirefly-ai-metadata-in-the-browser-934)
+- [Chrome / Edge Right-Click Extension Guide](./browser-extension/STORE_LISTING.md)
+
 ## License
 
 MIT
